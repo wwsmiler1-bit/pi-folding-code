@@ -1,0 +1,20 @@
+{
+  "name": "pi-folding-code",
+  "version": "1.0.0",
+  "description": "Live-expanded, collapsed-after tool output for Pi, with auto-folding thinking and per-run process summaries.",
+  "keywords": [
+    "pi-package",
+    "pi-extension"
+  ],
+  "license": "MIT",
+  "pi": {
+    "extensions": [
+      "./extensions/compact-tools.ts",
+      "./extensions/collapsible-run.ts"
+    ]
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-tui": "*"
+  }
+}
