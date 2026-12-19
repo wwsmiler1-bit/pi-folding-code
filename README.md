@@ -22,10 +22,9 @@
 
 切换对话或恢复历史后，已完成的过程仍保持折叠。
 
-## 演示如此
+## 演示
 
-![Uploading π-vsus-2026-12-20-720p.gif…]()
-
+<img width="1324" height="720" alt="π-vsus-2026-12-20-720p" src="https://github.com/user-attachments/assets/12335904-8f9c-4ab5-b316-ea16e6647aa8" />
 
 ## 环境要求
 
