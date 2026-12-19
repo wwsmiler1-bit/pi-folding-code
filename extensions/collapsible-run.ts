@@ -237,9 +237,17 @@ function createState(): CollapseState {
 			const withToolCall = hasToolCall(message);
 
 			let info = compInfo.get(this);
-			if (!info && state.current && state.current.state === "active") {
-				info = { run: state.current, process: false };
-				compInfo.set(this, info);
+			if (!info) {
+				let candidate = state.current;
+				if ((!candidate || candidate.state !== "active") && !isStreaming) {
+					// Session history is being replayed (conversation switch / resume): start a
+					// fresh run so finished runs fold again instead of rendering expanded.
+					candidate = state.startRun();
+				}
+				if (candidate && candidate.state === "active") {
+					info = { run: candidate, process: false };
+					compInfo.set(this, info);
+				}
 			}
 			const run = info?.run;
 			if (run && run.state === "active") {
@@ -256,7 +264,12 @@ function createState(): CollapseState {
 						run.finalComp = this;
 						if (run.process.length > 0) {
 							run.state = "summary";
+						} else if (state.current === run) {
+							// Answer-only run: finished, next replayed message starts a new run.
+							state.current = null;
 						}
+					} else if (state.current === run) {
+						state.current = null;
 					}
 				}
 			}

@@ -1,6 +1,6 @@
 {
   "name": "pi-folding-code",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Live-expanded, collapsed-after tool output for Pi, with auto-folding thinking and per-run process summaries.",
   "keywords": [
     "pi-package",
