@@ -1,70 +1,66 @@
 # pi-folding-code
-是否觉得原本pi的执行过程太完全而感到苦恼？是否因为大面积命令符和思考过程而感到眼花缭乱？是否因为懒得思考又要面对一堆看不懂的东西而心烦意乱？Folding code来啦！它可以像其他Desktop/Web Agent Harness一样帮助你折叠你的过程，还给你一个如同刚出生的婴儿般清白干净的页面！ Let's goo！！
+
+[English](README.en.md)
+
+是否觉得 Pi 原本的执行过程展示得太完整而让人苦恼？是否因为满屏的命令输出和思考过程而感到眼花缭乱？是否因为懒得思考却又不得不面对一堆看不懂的东西而心烦意乱？Folding code 来啦！它可以像其他 Desktop/Web Agent Harness 一样帮你折叠执行过程，还你一个如同刚出生的婴儿般清白干净的页面！Let's goo！！
 
 ---
 
-<<<<<<< HEAD
-是否觉得原本pi的执行过程太完全而感到苦恼？是否因为大面积命令符和思考过程而感到眼花缭乱？是否因为懒得思考又要面对一堆看不懂的东西而心烦意乱？Folding code来啦！它可以像其他Desktop/Web Agent Harness一样帮助你折叠你的过程，还给你一个如同刚出生的婴儿般清白干净的页面！ Let's goo！！
-=======
+## 功能
 
-Pi package that makes tool output and reasoning compact by default:
+默认情况下，Pi 会尽量把工具输出和思考过程收起来：
 
-- **Tools** stay fully expanded while running (streaming bash output, pending edit previews,
-  written content), then fold into a one-line summary when finished.
-- **Thinking** streams in full, then folds to a `think` label once the answer text or a tool call starts.
-- **Finished runs** fold the whole process (intermediate turns + tool calls) into one summary line:
+- **工具**：运行期间保持完整展开（实时滚动的 bash 输出、待应用的编辑 diff 预览、写入的内容），结束后折叠成一行摘要。
+- **思考**：流式输出时完整显示，一旦正文或工具调用开始，就折叠成一个 `think` 标签。
+- **已完成的一轮**：整轮过程（中间轮次 + 工具调用）折叠成一行摘要：
 
   ```
   ▸ 过程已折叠 · 思考 3 次 · 调用 2 个工具 · 执行 1 条命令  [点击展开]
   ```
 
-  The final assistant answer stays visible. Click the summary to unfold the process, click
-  `▾ 过程 … [点击收起]` to fold it again, and click individual items (`think` labels, tool
-  summaries) — or press `ctrl+o` — to expand them one by one.
+  最终回答保持可见。点击摘要行可展开过程；点击 `▾ 过程 … [点击收起]` 可再次折叠；点击其中的单个条目（`think` 标签、工具摘要）或按 `ctrl+o` 可逐个展开。
 
-## Requirements
+切换对话或恢复历史后，已完成的过程仍保持折叠。
 
-- Pi `>= 1.10.0` (Node `>= 22.19.0`)
-- **Collapsible thinking / run summary require launching Pi from its unbundled Node entry**
-  (`dist/cli.js`). The bundled entry (`dist/bundle/cli.js`, used by the default `pi` shim)
-  cannot be patched in-process, so on that entry the extension falls back to only the
-  compact tool renderers and shows a one-time warning.
+## 环境要求
 
-## Install
+- Pi `>= 1.10.0`（Node `>= 22.19.0`）
+- **思考折叠 / 过程折叠需要通过未打包的 Node 入口启动 Pi**（`dist/cli.js`）。默认 `pi` 垫片使用的打包入口（`dist/bundle/cli.js`）无法在进程内被 hook 替换，此入口下扩展会降级为仅保留紧凑工具渲染，并显示一次警告。
 
-Clone the repository and install it from the local folder:
+## 安装
+
+克隆仓库后从本地目录安装：
 
 ```bash
 git clone https://github.com/wwsmiler1-bit/pi-folding-code
 pi install ./pi-folding-code
 ```
 
-or install it straight from git:
+或者直接从 git 安装：
 
 ```bash
 pi install git:github.com/wwsmiler1-bit/pi-folding-code
 ```
 
-You can also point at an absolute path (`pi install /path/to/pi-folding-code`).
+也可以指向绝对路径（`pi install /path/to/pi-folding-code`）。
 
-`pi list` / `pi remove` manage the package afterwards. Local packages are loaded in place
-(not copied), so keep the folder in a stable location.
+之后可用 `pi list` / `pi remove` 管理这个包。本地包是原地加载的（不会复制），请把它放在稳定的位置。
 
-## Launch Pi unbundled (needed for thinking/run folding)
+## 以未打包入口启动 Pi（思考/过程折叠必需）
 
-The default `pi` command runs the bundled `dist/bundle/cli.js`. Run the unbundled entry instead:
+默认 `pi` 命令运行的是打包入口 `dist/bundle/cli.js`，请改为运行未打包入口：
 
 ```bash
-# Find the package root (npm global install)
+# 找到包根目录（npm 全局安装）
 npm root -g
-# -> e.g. /usr/local/lib/node_modules
+# -> 例如 /usr/local/lib/node_modules
 
 node "$(npm root -g)/@earendil-works/pi-coding-agent/dist/cli.js"
 ```
 
-Put a wrapper **before** the default `pi` in PATH so plain `pi` uses it:
+在 PATH 中放一个位于默认 `pi` **之前**的包装脚本，让直接输入 `pi` 时也走未打包入口：
 
-**macOS / Linux** — `~/.local/bin/pi` (or `~/.pi/agent/bin/pi` + export PATH in your shell rc):
+**macOS / Linux** — `~/.local/bin/pi`（或 `~/.pi/agent/bin/pi`，并在 shell rc 中导出 PATH）：
 
 ```bash
 #!/usr/bin/env bash
@@ -74,10 +70,10 @@ exec node "$ROOT/dist/cli.js" "$@"
 
 ```bash
 chmod +x ~/.local/bin/pi
-# ensure ~/.local/bin precedes the npm global bin dir in PATH
+# 确保 ~/.local/bin 在 PATH 中排在 npm 全局 bin 目录之前
 ```
 
-**Windows (PowerShell)** — add a function to `$PROFILE`:
+**Windows（PowerShell）** — 在 `$PROFILE` 中添加一个函数：
 
 ```powershell
 function pi {
@@ -86,7 +82,7 @@ function pi {
 }
 ```
 
-**Windows (cmd)** — create `pi.cmd` before the npm shim, or set an alias in a terminal wrapper:
+**Windows（cmd）** — 在 npm 垫片之前创建一个 `pi.cmd`，或在终端包装脚本里设置别名：
 
 ```bat
 @echo off
@@ -94,25 +90,21 @@ for /f "delims=" %%i in ('npm root -g') do set ROOT=%%i
 node "%ROOT%\@earendil-works\pi-coding-agent\dist\cli.js" %*
 ```
 
-Verify the unbundled entry is active: start `pi`; no warning should appear. (If you run the
-bundled `dist/bundle/cli.js` directly you will see "折叠过程需要非打包启动…".)
+验证未打包入口已生效：启动 `pi` 后不应出现警告。（如果你直接运行打包入口 `dist/bundle/cli.js`，会看到“折叠过程需要非打包启动…”的提示。）
 
-## Usage
+## 用法
 
-| Action | How |
+| 操作 | 方式 |
 |---|---|
-| Expand one tool / collapsed thinking | click it, or `ctrl+o` to expand all tools |
-| Unfold a finished run | click `▸ 过程已折叠 …` |
-| Fold the run again | click `▾ 过程 … [点击收起]` |
-| View a tool's full output | click the tool summary or `ctrl+o` |
+| 展开单个工具 / 被折叠的思考 | 点击它，或按 `ctrl+o` 展开全部工具 |
+| 展开已完成的一轮过程 | 点击 `▸ 过程已折叠 …` |
+| 再次折叠该轮过程 | 点击 `▾ 过程 … [点击收起]` |
+| 查看工具的完整输出 | 点击工具摘要或按 `ctrl+o` |
 
-Tunables live at the top of `extensions/compact-tools.ts` (`MAX_COMMAND_CHARS`,
-`EXPANDED_DIFF_LINES`) and `extensions/collapsible-run.ts` (summary wording and colours).
+可调参数位于文件顶部：`extensions/compact-tools.ts`（`MAX_COMMAND_CHARS`、`EXPANDED_DIFF_LINES`）和 `extensions/collapsible-run.ts`（摘要文案与配色）。
 
-## Notes
+## 说明
 
-- The run grouping hooks Pi's interactive components from `dist/modes/interactive/...` at
-  runtime. It is written against Pi `1.10.x`; a future Pi refactor may need an update.
-- `ctrl+t` (hide thinking globally) is superseded by the automatic thinking folding.
-- Remove the package with `pi remove pi-folding-code`.
->>>>>>> 8e84b89 (feat: collapsible tool output and folding run summaries for Pi)
+- 过程分组是在运行时 hook Pi `dist/modes/interactive/...` 下的交互组件实现的，针对 Pi `1.10.x` 编写；未来 Pi 重构可能需要适配。
+- `ctrl+t`（全局隐藏思考）已被自动思考折叠取代。
+- 卸载：`pi remove pi-folding-code`。
